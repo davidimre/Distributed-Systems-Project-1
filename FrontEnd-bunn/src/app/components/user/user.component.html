@@ -1,0 +1,73 @@
+<div class="user-management">
+  <h2>User Management</h2>
+  <button class="logout-button" type="button" (click)="log.logout()">LogOut</button>
+
+  <!-- Create User Form -->
+  <div class="create-user-form">
+    <h3>Create New User</h3>
+    <form [formGroup]="createUserForm" (ngSubmit)="createUser()">
+      <label for="createName">Name:</label>
+      <input id="createName" formControlName="name" type="text" required>
+
+      <label for="createPassword">Password:</label>
+      <input id="createPassword" formControlName="password" type="password" required>
+
+      <label for="createRole">Role:</label>
+      <input id="createRole" formControlName="role" type="text" required>
+      <!--<select id="createRole" formControlName="role" required>
+        <option value="" disabled>Select a role</option>
+        <option value="GUEST">GUEST</option>
+        <option value="ADMIN">ADMIN</option>
+      </select>
+      -->
+
+      <button type="submit" [disabled]="!createUserForm.valid">Create User</button>
+    </form>
+  </div>
+
+  <!-- Update User Form -->
+  <div class="update-user-form" *ngIf="isUpdating">
+    <h3>Update User</h3>
+    <form [formGroup]="updateUserForm" (ngSubmit)="updateUser()">
+      <label for="updateName">Name:</label>
+      <input id="updateName" formControlName="name" type="text" required>
+
+      <label for="updatePassword">Password:</label>
+      <input id="updatePassword" formControlName="password" type="password" required>
+
+      <label for="updateRole">Role:</label>
+      <input id="updateRole" formControlName="role" type="text" required>
+      <!--<select id="updateRole" formControlName="role" required>
+        <option value="GUEST">GUEST</option>
+        <option value="ADMIN">ADMIN</option>
+      </select>
+      -->
+      <button type="submit" [disabled]="!updateUserForm.valid">Update User</button>
+      <button type="button" (click)="cancelUpdate()">Cancel</button>
+    </form>
+  </div>
+
+  <!-- User List -->
+  <div class="user-list">
+    <h3>All Users</h3>
+    <table>
+      <thead>
+      <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <button class="update-button" (click)="prepareUpdateUser(user)">Update</button>
+          <button class="delete-button" (click)="deleteUser(user.id)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

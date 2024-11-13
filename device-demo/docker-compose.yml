@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  DeviceContainer:
+    image: deviceee
+    build:
+      context: ./
+    networks:
+      - networkk
+    ports:
+      - "8081:8080"
+
+networks:
+  networkk:
+    external: true

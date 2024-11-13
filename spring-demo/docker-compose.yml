@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  UserContainer:
+    image: userr
+    build:
+      context: ./
+    networks:
+      - networkk
+    ports:
+      - "8080:8080"
+
+networks:
+  networkk:
+    external: true

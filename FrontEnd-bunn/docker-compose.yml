@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  Frontend:
+    image: frontend
+    build:
+      context: ./
+    ports:
+      - "4200:4200"
+    networks:
+      - networkk
+
+networks:
+  networkk:
+    external: true

@@ -1,0 +1,62 @@
+<div class="device-management">
+  <h2>Device Management</h2>
+
+  <!-- Create Device Form -->
+  <div class="create-device-form">
+    <h3>Create New Device</h3>
+    <form [formGroup]="createDeviceForm" (ngSubmit)="createDevice()">
+      <label for="description">Description:</label>
+      <input id="description" formControlName="description" type="text" required />
+
+      <label for="address">Address:</label>
+      <input id="address" formControlName="address" type="text" required />
+
+      <label for="maxHourlyConsumption">Max Hourly Consumption:</label>
+      <input id="maxHourlyConsumption" formControlName="maxHourlyConsumption" type="number" required />
+
+      <button type="submit" [disabled]="!createDeviceForm.valid">Create Device</button>
+    </form>
+  </div>
+
+  <!-- Update Device Form -->
+  <div class="update-device-form" *ngIf="isUpdating">
+    <h3>Update Device</h3>
+    <form [formGroup]="updateDeviceForm" (ngSubmit)="updateDevice()">
+      <label for="updateDescription">Description:</label>
+      <input id="updateDescription" formControlName="description" type="text" required />
+
+      <label for="updateAddress">Address:</label>
+      <input id="updateAddress" formControlName="address" type="text" required />
+
+      <label for="updateMaxHourlyConsumption">Max Hourly Consumption:</label>
+      <input id="updateMaxHourlyConsumption" formControlName="maxHourlyConsumption" type="number" required />
+
+      <button type="submit" [disabled]="!updateDeviceForm.valid">Update Device</button>
+      <button type="button" (click)="cancelUpdate()">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Device List -->
+  <div class="device-list">
+    <h3>All Devices</h3>
+    <table>
+      <thead>
+      <tr>
+        <th>Description</th>
+        <th>Address</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let device of devices">
+        <td>{{ device.description }}</td>
+        <td>{{ device.address }}</td>
+        <td>
+          <button class="update-button" (click)="prepareUpdateDevice(device)">Update</button>
+          <button class="delete-button" (click)="deleteDevice(device.id)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
